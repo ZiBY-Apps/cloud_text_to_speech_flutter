@@ -17,7 +17,8 @@ class TtsParamsMapper {
         locale: universalParams.voice.locale,
       ),
       text: universalParams.text,
-      audioFormat: AudioOutputFormatMapper.toGoogle(universalParams.audioFormat),
+      audioFormat:
+          AudioOutputFormatMapper.toGoogle(universalParams.audioFormat),
       rate: universalParams.rate,
       pitch: universalParams.pitch,
     );
@@ -34,7 +35,8 @@ class TtsParamsMapper {
         locale: universalParams.voice.locale,
       ),
       text: universalParams.text,
-      audioFormat: AudioOutputFormatMapper.toMicrosoft(universalParams.audioFormat),
+      audioFormat:
+          AudioOutputFormatMapper.toMicrosoft(universalParams.audioFormat),
       rate: universalParams.rate,
       pitch: universalParams.pitch,
     );

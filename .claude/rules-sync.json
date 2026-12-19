@@ -1,0 +1,12 @@
+{
+  "version": "1.5.0",
+  "disabled": [
+    "ads",
+    "localization",
+    "supabase",
+    "ui-check",
+    "ui-keys",
+    "ui-testability",
+    "widgetbook"
+  ]
+}

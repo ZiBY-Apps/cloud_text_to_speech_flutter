@@ -53,15 +53,19 @@ class TtsUniversal {
       amazon: () => _getVoices(TtsProviders.amazon),
       combine: () async {
         List<Future<VoicesSuccessUniversal>> allVoicesFutures = [
-          if (isProviderInitDone(TtsProviders.google)) _getVoices(TtsProviders.google),
-          if (isProviderInitDone(TtsProviders.microsoft)) _getVoices(TtsProviders.microsoft),
-          if (isProviderInitDone(TtsProviders.amazon)) _getVoices(TtsProviders.amazon),
+          if (isProviderInitDone(TtsProviders.google))
+            _getVoices(TtsProviders.google),
+          if (isProviderInitDone(TtsProviders.microsoft))
+            _getVoices(TtsProviders.microsoft),
+          if (isProviderInitDone(TtsProviders.amazon))
+            _getVoices(TtsProviders.amazon),
         ];
 
-        List<VoicesSuccessUniversal> allVoices = await Future.wait(allVoicesFutures);
+        List<VoicesSuccessUniversal> allVoices =
+            await Future.wait(allVoicesFutures);
 
-        VoicesSuccessUniversal aggregatedVoices =
-            VoicesSuccessUniversal(voices: [], code: 200, reason: 'Aggregated voices');
+        VoicesSuccessUniversal aggregatedVoices = VoicesSuccessUniversal(
+            voices: [], code: 200, reason: 'Aggregated voices');
 
         List<VoiceUniversal> voices = [];
 
@@ -82,11 +86,13 @@ class TtsUniversal {
     return await handleProvider<Future<VoicesSuccessUniversal>>(
         google: () async {
           VoicesSuccessGoogle voices = await TtsGoogle.getVoices();
-          return VoicesSuccessUniversal(voices: voices.voices, code: voices.code, reason: voices.reason);
+          return VoicesSuccessUniversal(
+              voices: voices.voices, code: voices.code, reason: voices.reason);
         },
         microsoft: () async {
           VoicesSuccessMicrosoft voices = await TtsMicrosoft.getVoices();
-          return VoicesSuccessUniversal(voices: voices.voices, code: voices.code, reason: voices.reason);
+          return VoicesSuccessUniversal(
+              voices: voices.voices, code: voices.code, reason: voices.reason);
         },
         provider: provider);
   }
@@ -107,20 +113,27 @@ class TtsUniversal {
   /// [AudioFailedBadRequestAmazon], [AudioFailedUnauthorizedAmazon], [AudioFailedUnsupportedAmazon], [AudioFailedTooManyRequestAmazon],
   /// [AudioFailedBadGatewayAmazon], [AudioFailedBadGatewayAmazon], [AudioFailedUnknownErrorAmazon]
   ///
-  static Future<AudioSuccessUniversal> convertTts(TtsParamsUniversal params) async {
+  static Future<AudioSuccessUniversal> convertTts(
+      TtsParamsUniversal params) async {
     return await handleProvider<Future<AudioSuccessUniversal>>(
         google: () async {
-          AudioSuccessGoogle audio = await TtsGoogle.convertTts(TtsParamsMapper.toGoogle(params));
-          return AudioSuccessUniversal(audio: audio.audio, code: audio.code, reason: audio.reason);
+          AudioSuccessGoogle audio =
+              await TtsGoogle.convertTts(TtsParamsMapper.toGoogle(params));
+          return AudioSuccessUniversal(
+              audio: audio.audio, code: audio.code, reason: audio.reason);
         },
         microsoft: () async {
-          AudioSuccessMicrosoft audio = await TtsMicrosoft.convertTts(TtsParamsMapper.toMicrosoft(params));
-          return AudioSuccessUniversal(audio: audio.audio, code: audio.code, reason: audio.reason);
+          AudioSuccessMicrosoft audio = await TtsMicrosoft.convertTts(
+              TtsParamsMapper.toMicrosoft(params));
+          return AudioSuccessUniversal(
+              audio: audio.audio, code: audio.code, reason: audio.reason);
         },
         provider: params.voice.provider);
   }
 
-  static void _init(String provider, InitParamsGoogle? google, InitParamsMicrosoft? microsoft, [bool withLogs = true]) {
+  static void _init(
+      String provider, InitParamsGoogle? google, InitParamsMicrosoft? microsoft,
+      [bool withLogs = true]) {
     _assertInitParams(provider, google, microsoft);
     _initLogs(withLogs);
 
@@ -147,9 +160,11 @@ class TtsUniversal {
     }
   }
 
-  static void _assertInitParams(String provider, InitParamsGoogle? google, InitParamsMicrosoft? microsoft) {
+  static void _assertInitParams(String provider, InitParamsGoogle? google,
+      InitParamsMicrosoft? microsoft) {
     if (google == null && microsoft == null) {
-      throw Exception("Initialization parameters are missing for all providers.");
+      throw Exception(
+          "Initialization parameters are missing for all providers.");
     }
 
     switch (provider) {
@@ -157,7 +172,8 @@ class TtsUniversal {
         assert(google != null, 'Google initialization parameters are missing.');
         break;
       case TtsProviders.microsoft:
-        assert(microsoft != null, 'Microsoft initialization parameters are missing.');
+        assert(microsoft != null,
+            'Microsoft initialization parameters are missing.');
         break;
       case TtsProviders.combine:
         break;
@@ -191,7 +207,8 @@ class TtsUniversal {
     }
   }
 
-  static void _initLogs(bool withLogs) => withLogs ? Log.enable() : Log.disable();
+  static void _initLogs(bool withLogs) =>
+      withLogs ? Log.enable() : Log.disable();
 
   static bool isProviderInitDone(String provider) {
     switch (provider) {
