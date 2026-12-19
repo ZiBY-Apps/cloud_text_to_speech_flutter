@@ -6,27 +6,24 @@ export 'package:locale_names/locale_names.dart';
 
 extension DisplayNamesExt on Locale {
   String? get defaultDisplayScript {
-    if (this.scriptCode != null) {
+    if (scriptCode != null) {
       final lookup = _getLookupExt();
-      final scriptCode = this.scriptCode;
       return lookup[scriptCode];
     }
     return "";
   }
 
   String? get nativeDisplayScript {
-    if (this.scriptCode != null) {
+    if (scriptCode != null) {
       final lookup = _getLookupExt(locale: this);
-      final scriptCode = this.scriptCode;
       return lookup[scriptCode];
     }
     return "";
   }
 
   String? displayScriptIn(Locale locale) {
-    if (this.scriptCode != null) {
+    if (scriptCode != null) {
       final lookup = _getLookupExt(locale: locale);
-      final scriptCode = this.scriptCode;
       return lookup[scriptCode];
     }
     return "";

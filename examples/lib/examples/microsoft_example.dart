@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_print
 import 'package:cloud_text_to_speech/cloud_text_to_speech.dart';
 
 void main() async {
@@ -21,7 +22,7 @@ void main() async {
         .first;
 
     //Generate Audio for a text
-    final text =
+    const text =
         '<break time="2s" bre="34"/>Microsoft <some time="3s"/> Text-to-Speech API is awesome';
 
     TtsParamsMicrosoft ttsParams = TtsParamsMicrosoft(

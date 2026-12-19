@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
+
 class Log {
   static bool _enabled = false;
-  static String _package = "[cloud_text_to_speech]";
+  static const String _package = "[cloud_text_to_speech]";
 
   static void enable() => _enabled = true;
 
@@ -9,6 +11,6 @@ class Log {
   static bool get isEnabled => _enabled;
 
   static void d(String message, [String? tag]) {
-    if (isEnabled) print("$_package -> ${tag ?? ""} : $message");
+    if (isEnabled) debugPrint("$_package -> ${tag ?? ""} : $message");
   }
 }

@@ -11,7 +11,7 @@ class Helpers {
   static String sanitizeSsml(
       String ssml, Map<String, List<String>> allowedElements) {
     if (!ssml.trim().startsWith("<speak")) {
-      ssml = "<speak>" + ssml + "</speak>";
+      ssml = "<speak>$ssml</speak>";
     }
 
     var document = XmlDocument.parse(ssml);
@@ -139,7 +139,7 @@ class Helpers {
   static List<T> sortVoices<T extends VoiceUniversal>(List<T> voices) {
     List<T> validVoices = voices.where((voice) {
       if (voice.locale.name == null || voice.locale.name!.isEmpty) {
-        Log.d("Invalid voice data, removing from sort: ${voice}");
+        Log.d("Invalid voice data, removing from sort: $voice");
         return false;
       }
       return true;

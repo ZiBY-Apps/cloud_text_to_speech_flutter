@@ -1,3 +1,5 @@
+// ignore_for_file: overridden_fields
+
 import 'dart:ui';
 
 import 'package:cloud_text_to_speech/src/common/locale/locale_helpers.dart';
@@ -11,18 +13,25 @@ part 'voice_model.g.dart';
 @JsonSerializable(createToJson: false)
 class VoiceMicrosoft extends VoiceUniversal {
   @JsonKey(includeToJson: false)
+  @override
   String provider;
   @JsonKey(name: "VoiceType", fromJson: _toEngines, includeToJson: false)
+  @override
   List<String> engines;
   @JsonKey(name: "ShortName", includeToJson: false)
+  @override
   String code;
   @JsonKey(name: "DisplayName", includeToJson: false)
+  @override
   String name;
   @JsonKey(name: "LocalName", includeToJson: false)
+  @override
   String nativeName;
   @JsonKey(name: "Gender", includeToJson: false)
+  @override
   String gender;
   @JsonKey(name: "Locale", fromJson: _toLocale, includeToJson: false)
+  @override
   VoiceLocale locale;
   @JsonKey(name: "SampleRateHertz", includeToJson: false)
   String? sampleRateHertz;

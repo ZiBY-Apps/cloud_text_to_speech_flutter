@@ -1,5 +1,6 @@
+// ignore_for_file: avoid_print
 import 'package:cloud_text_to_speech/cloud_text_to_speech.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 void main() async {
@@ -29,9 +30,11 @@ class MyHomePage extends StatefulWidget {
   MyHomePage({super.key, required this.title});
 
   final String title;
-  final InitParamsGoogle initParamsGoogle = InitParamsGoogle(apiKey: dotenv.env['GOOGLE_API_KEY']!);
+  final InitParamsGoogle initParamsGoogle =
+      InitParamsGoogle(apiKey: dotenv.env['GOOGLE_API_KEY']!);
   final InitParamsMicrosoft initParamsMicrosoft = InitParamsMicrosoft(
-      subscriptionKey: dotenv.env['MICROSOFT_SUBSCRIPTION_KEY']!, region: dotenv.env['MICROSOFT_REGION']!);
+      subscriptionKey: dotenv.env['MICROSOFT_SUBSCRIPTION_KEY']!,
+      region: dotenv.env['MICROSOFT_REGION']!);
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
@@ -63,8 +66,8 @@ class _MyHomePageState extends State<MyHomePage> {
           //Set all voices
           setState(() {
             voices = voicesGoogle
-                .map((e) =>
-                    Text('${e.locale.name} - ${e.locale.code}: ${e.name} (${e.gender}) - ${e.engines.join(", ")}'))
+                .map((e) => Text(
+                    '${e.locale.name} - ${e.locale.code}: ${e.name} (${e.gender}) - ${e.engines.join(", ")}'))
                 .toList();
           });
 
@@ -85,14 +88,15 @@ class _MyHomePageState extends State<MyHomePage> {
           final ttsResponseGoogle = await TtsGoogle.convertTts(paramsGoogle);
 
           //Get the audio bytes.
-          final audioBytesGoogle = ttsResponseGoogle.audio.buffer.asByteData(); // you can save to a file for playback
+          final audioBytesGoogle = ttsResponseGoogle.audio.buffer
+              .asByteData(); // you can save to a file for playback
 
           setState(() {
-            audioSize = "${(audioBytesGoogle.lengthInBytes / (1024 * 1024)).toStringAsPrecision(2)} Mb";
+            audioSize =
+                "${(audioBytesGoogle.lengthInBytes / (1024 * 1024)).toStringAsPrecision(2)} Mb";
           });
         } catch (e) {
           rethrow;
-          print("Something went wrong: $e");
         }
         break;
       case 'microsoft':
@@ -110,8 +114,8 @@ class _MyHomePageState extends State<MyHomePage> {
           //Set all voices
           setState(() {
             voices = voicesMicrosoft
-                .map((e) =>
-                    Text('${e.locale.name} - ${e.locale.code}: ${e.name} (${e.gender}) - ${e.engines.join(", ")}'))
+                .map((e) => Text(
+                    '${e.locale.name} - ${e.locale.code}: ${e.name} (${e.gender}) - ${e.engines.join(", ")}'))
                 .toList();
           });
           //Pick an English Voice
@@ -122,18 +126,21 @@ class _MyHomePageState extends State<MyHomePage> {
 
           TtsParamsMicrosoft paramsMicrosoft = TtsParamsMicrosoft(
               voice: voiceMicrosoft,
-              audioFormat: AudioOutputFormatMicrosoft.audio48Khz192kBitrateMonoMp3,
+              audioFormat:
+                  AudioOutputFormatMicrosoft.audio48Khz192kBitrateMonoMp3,
               text: text,
               rate: 'slow',
               pitch: 'default');
 
-          final ttsResponseMicrosoft = await TtsMicrosoft.convertTts(paramsMicrosoft);
+          final ttsResponseMicrosoft =
+              await TtsMicrosoft.convertTts(paramsMicrosoft);
 
           //Get the audio bytes.
-          final audioBytesMicrosoft =
-              ttsResponseMicrosoft.audio.buffer.asByteData(); // you can save to a file for playback
+          final audioBytesMicrosoft = ttsResponseMicrosoft.audio.buffer
+              .asByteData(); // you can save to a file for playback
           setState(() {
-            audioSize = "${(audioBytesMicrosoft.lengthInBytes / (1024 * 1024)).toStringAsPrecision(2)} Mb";
+            audioSize =
+                "${(audioBytesMicrosoft.lengthInBytes / (1024 * 1024)).toStringAsPrecision(2)} Mb";
           });
         } catch (e) {
           print("Something went wrong: $e");
@@ -160,14 +167,16 @@ class _MyHomePageState extends State<MyHomePage> {
             //Set all voices
             setState(() {
               voices = voicesUniversal
-                  .map((e) =>
-                      Text('${e.locale.name} - ${e.locale.code}: ${e.name} (${e.gender}) - ${e.engines.join(", ")}'))
+                  .map((e) => Text(
+                      '${e.locale.name} - ${e.locale.code}: ${e.name} (${e.gender}) - ${e.engines.join(", ")}'))
                   .toList();
             });
 
             //Pick an English Voice
-            final voiceUniversal =
-                voicesUniversal.where((element) => element.locale.code.startsWith("en-")).toList(growable: false).first;
+            final voiceUniversal = voicesUniversal
+                .where((element) => element.locale.code.startsWith("en-"))
+                .toList(growable: false)
+                .first;
 
             final ttsParams = TtsParamsUniversal(
                 voice: voiceUniversal,
@@ -180,9 +189,11 @@ class _MyHomePageState extends State<MyHomePage> {
             final ttsResponse = await TtsUniversal.convertTts(ttsParams);
 
             //Get the audio bytes.
-            final audioBytesUniversal = ttsResponse.audio.buffer.asByteData(); // you can save to a file for playback
+            final audioBytesUniversal = ttsResponse.audio.buffer
+                .asByteData(); // you can save to a file for playback
             setState(() {
-              audioSize = "${(audioBytesUniversal.lengthInBytes / (1024 * 1024)).toStringAsPrecision(2)} Mb";
+              audioSize =
+                  "${(audioBytesUniversal.lengthInBytes / (1024 * 1024)).toStringAsPrecision(2)} Mb";
             });
 
             await Future.delayed(const Duration(seconds: 2));
@@ -215,8 +226,10 @@ class _MyHomePageState extends State<MyHomePage> {
           });
 
           //Pick an English Voice
-          final voiceUniversal =
-              voicesUniversal.where((element) => element.locale.code.startsWith("en-")).toList(growable: false).first;
+          final voiceUniversal = voicesUniversal
+              .where((element) => element.locale.code.startsWith("en-"))
+              .toList(growable: false)
+              .first;
 
           final ttsParams = TtsParamsUniversal(
               voice: voiceUniversal,
@@ -229,9 +242,11 @@ class _MyHomePageState extends State<MyHomePage> {
           final ttsResponse = await TtsUniversal.convertTts(ttsParams);
 
           //Get the audio bytes.
-          final audioBytesUniversal = ttsResponse.audio.buffer.asByteData(); // you can save to a file for playback
+          final audioBytesUniversal = ttsResponse.audio.buffer
+              .asByteData(); // you can save to a file for playback
           setState(() {
-            audioSize = "${(audioBytesUniversal.lengthInBytes / (1024 * 1024)).toStringAsPrecision(2)} Mb";
+            audioSize =
+                "${(audioBytesUniversal.lengthInBytes / (1024 * 1024)).toStringAsPrecision(2)} Mb";
           });
         } catch (e) {
           print("Something went wrong: $e");
